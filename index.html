@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Rifa ❤️ 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#070203;--wine:#3a0610;--red:#a50f2d;--rose:#ff5a73;--cream:#fbeae6;--script:'Dancing Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:radial-gradient(120% 60% at 50% 0,var(--wine),var(--ink) 70%) fixed var(--ink);color:var(--cream);font:19px/1.65 'Cormorant Garamond',serif;overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2{font-family:var(--script);font-weight:700;line-height:1.25;text-shadow:0 0 24px #ff2d5588}
+h1{font-size:clamp(2.8rem,13vw,5rem)}h2{font-size:clamp(2rem,8vw,3rem);margin-bottom:24px}
+section{max-width:760px;margin:auto;padding:90px 20px;text-align:center}
+.glass{background:#ffffff0d;border:1px solid #ff8fa033;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:20px}
+button,.btn{font:600 1.05rem 'Cormorant Garamond',serif;color:var(--cream);background:linear-gradient(135deg,var(--red),#5c0718);border:1px solid #ff8fa066;border-radius:40px;padding:12px 24px;cursor:pointer;min-height:46px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+#welcome{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#4d0716,#050001 75%);transition:opacity 1.2s,visibility 1.2s}
+#welcome.gone{opacity:0;visibility:hidden}
+.heart{font-size:5rem;animation:beat 1.4s infinite;filter:drop-shadow(0 0 22px var(--rose))}
+@keyframes beat{15%,45%{transform:scale(1.18)}30%,60%{transform:scale(1)}}
+#open{animation:glow 2s infinite}@keyframes glow{50%{box-shadow:0 0 34px var(--rose)}}
+nav{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;gap:4px;overflow-x:auto;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;background:#070203cc;backdrop-filter:blur(10px)}
+nav a{color:var(--cream);text-decoration:none;white-space:nowrap;padding:6px 12px;margin:auto}
+#music{position:fixed;z-index:35;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.petal{position:fixed;top:-30px;z-index:1;pointer-events:none;width:13px;height:17px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,var(--rose),#7a0a20);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(540deg)}}
+.env{width:min(340px,90%);height:220px;margin:auto;position:relative;background:#7d0c24;border-radius:10px;cursor:pointer;box-shadow:0 20px 50px #000;perspective:800px}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#96102b 49%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,#8a0e27 49%,transparent 50%) right/50% 100% no-repeat}
+.flap{position:absolute;top:0;left:0;right:0;height:130px;background:#b01634;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s}
+.seal{position:absolute;top:100px;left:calc(50% - 28px);font-size:3rem;transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}
+.letter{display:none;text-align:left;background:#fbf0e6;color:#3b0a14;border-radius:8px;padding:30px 22px;margin-top:24px;font:500 1.3rem/1.8 var(--script);box-shadow:0 0 40px #ff2d5544}
+.letter p{margin-bottom:18px}.letter.show{display:block;animation:rise 1.2s}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}}
+.time{position:relative;text-align:left;padding-left:30px;border-left:2px solid var(--red)}
+.mem{position:relative;padding:12px;margin-bottom:34px;transition:transform .4s}
+.mem:nth-child(odd){transform:rotate(-1.2deg)}.mem:nth-child(even){transform:rotate(1.2deg)}
+.mem:before{content:"❤";position:absolute;left:-40px;top:20px;color:var(--rose)}
+.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border:1px dashed #ff8fa077;border-radius:12px;cursor:pointer;overflow:hidden;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.mem input[type=text]{width:100%;background:none;border:0;border-bottom:1px solid #ff8fa044;color:var(--cream);font:700 1.4rem var(--script);padding:8px 2px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{min-height:190px;border-radius:20px;padding:14px;font-size:1.05rem;line-height:1.35;background:#ffffff0d;transition:transform .35s,background .35s}
+.card b{display:block;font:700 2.4rem var(--script);color:var(--rose)}
+.card.on{background:linear-gradient(150deg,#a50f2d,#3a0610);transform:scale(1.03);box-shadow:0 0 26px #ff2d5566}
+.promise{padding:20px;margin-bottom:14px}
+#count{display:flex;justify-content:center;gap:10px;margin:24px 0}
+#count div{flex:1;max-width:100px;padding:14px 0;font-size:.95rem}#count b{display:block;font-size:2.1rem;font-variant-numeric:tabular-nums}
+#finale{display:none}#finale.show{display:block;animation:rise 1.5s}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.petal{display:none}}
+</style>
+</head>
+<body class="locked">
+<div id="welcome">
+  <div class="heart">❤️</div>
+  <h1>Hey Rifa… ❤️</h1>
+  <p>I made something special for you.<br>This little world is just for you.</p>
+  <button id="open">Open Your Surprise ❤️</button>
+</div>
+<nav><a href="#letter">Letter</a><a href="#memories">Memories</a><a href="#reasons">Reasons</a><a href="#promise">Promise</a><a href="#final">Midnight</a></nav>
+<button id="music" aria-label="Play or pause music">♫ Play</button>
+<canvas id="sky"></canvas>
+
+<section id="letter">
+  <h2>A letter for you</h2>
+  <div class="env" id="env" tabindex="0" role="button" aria-label="Open the letter"><div class="flap"></div><div class="seal">❤️</div></div>
+  <p>Tap the envelope</p>
+  <div class="letter" id="paper">
+    <p>My dearest Alhan Rifa,</p>
+    <p>As this year says goodbye, I wanted to stop for a moment and tell you what I don't say often enough. You are special to me, not for one big reason, but for a thousand small ones: the way you are when you're happy, the way you care, the way an ordinary day feels lighter because you are in it.</p>
+    <p>Your happiness matters to me. When you smile, something in me settles. When you are hurting, I want to know, and I want to sit beside you through it, even when I have no clever words.</p>
+    <p>I am so grateful to have you in my life. Thank you for your patience, for your kindness, and for letting me know the real you.</p>
+    <p>I hope our future is full of honest talks, silly laughter, dreams we cheer each other towards, and a calm kind of love that grows stronger with time.</p>
+    <p>So here is my promise. I will respect you, your choices and your space. I will try to understand before I answer. I will support you on your brave days and your tired ones. I won't be perfect, but I will keep trying, sincerely.</p>
+    <p>Happy New Year, Rifa.<br>With all my love ❤️</p>
+  </div>
+</section>
+
+<section id="memories">
+  <h2>Our memories</h2>
+  <p>Tap a frame to add our photo.</p><br>
+  <div class="time" id="time"></div>
+</section>
+
+<section id="reasons">
+  <h2>10 reasons why I love you</h2>
+  <p>Tap each card.</p><br>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="promise">
+  <h2>365 New Days, But My Heart Still Chooses You ❤️</h2>
+  <div class="glass promise">Trust: I will be honest with you, even when it is difficult.</div>
+  <div class="glass promise">Patience: I will give us time, and never rush your feelings.</div>
+  <div class="glass promise">Understanding: I will listen to what you mean, not only what you say.</div>
+  <div class="glass promise">Respect: your voice, your dreams and your boundaries will always count.</div>
+  <div class="glass promise">Happiness: I will look for little ways to make you smile, all year.</div>
+</section>
+
+<section id="final">
+  <h2>Until our new year</h2>
+  <div id="count"><div class="glass"><b id="d">0</b>days</div><div class="glass"><b id="h">0</b>hours</div><div class="glass"><b id="m">0</b>mins</div><div class="glass"><b id="s">0</b>secs</div></div>
+  <button id="peek">Celebrate with me now 🎆</button>
+  <div id="finale">
+    <br><h1>Happy New Year 2027, My Rifa! ❤️</h1><br>
+    <p>Whatever this year brings, I hope we continue creating beautiful memories together.</p><br>
+    <h2>With all my love ❤️</h2>
+  </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+for(let i=0;i<14;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(p)}
+
+/* Music: uses music.mp3 if you add one, otherwise a soft original melody */
+let ac,timer,n=0,playing=false;const song=new Audio('music.mp3');song.loop=true;let noFile=false;song.onerror=()=>noFile=true;
+const notes=[262,330,392,494,440,392,330,294,220,262,330,440,392,330,294,247];
+function chime(){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=notes[n++%notes.length];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+2)}
+function synth(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();clearInterval(timer);timer=setInterval(chime,650)}
+function music(on){playing=on;$('music').textContent=on?'❚❚ Pause':'♫ Play';if(!on){song.pause();clearInterval(timer);return}
+ if(noFile)synth();else{synthReady();song.play().catch(()=>{if(playing)synth()})}}
+function synthReady(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}
+$('music').onclick=()=>music(!playing);
+$('open').onclick=()=>{$('welcome').classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);music(true)};
+
+const openLetter=()=>{$('env').classList.add('open');setTimeout(()=>{$('paper').classList.add('show');$('paper').scrollIntoView()},900)};
+$('env').onclick=openLetter;$('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}};
+
+/* Photos: put 1.jpg to 4.jpg in a "photos" folder so Rifa can see them */
+['Where our story began','A smile I never forget','One of my favourite days','And many more to come'].forEach((cap,i)=>{
+ const k=i+1,el=document.createElement('div');el.className='mem glass';
+ el.innerHTML=`<label class="ph"><span>＋ Add our photo</span><input type="file" accept="image/*" hidden></label><input type="text" aria-label="Memory caption">`;
+ $('time').append(el);
+ const box=el.querySelector('.ph'),file=el.querySelector('[type=file]'),text=el.querySelector('[type=text]');
+ text.value=store.get('cap'+k)??cap;text.oninput=()=>store.set('cap'+k,text.value);
+ const show=src=>{let im=box.querySelector('img');if(!im){im=new Image();im.alt='Our memory';box.querySelector('span').hidden=true;box.append(im)}im.src=src};
+ const saved=store.get('pic'+k);
+ if(saved)show(saved);else{const t=new Image();t.onload=()=>show(t.src);t.src=`photos/${k}.jpg`}
+ file.onchange=()=>{const f=file.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const r=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.8);show(data);store.set('pic'+k,data);URL.revokeObjectURL(url)};im.src=url};
+});
+
+['Your smile can change the mood of my whole day.','You have a kind heart, even when nobody is watching.','I can be completely myself with you.','You listen, and you make me feel heard.','Your laugh is my favourite sound.','You make me want to be a better person.','Even quiet moments with you feel full.','You are stronger than you give yourself credit for.','You turn ordinary days into memories.','Simply because you are you, Rifa.'].forEach((t,i)=>{
+ const b=document.createElement('button');b.className='card';const front=`<b>${i+1}</b>Tap to reveal ❤️`;b.innerHTML=front;
+ b.onclick=()=>b.innerHTML=b.classList.toggle('on')?t:front;$('grid').append(b)});
+
+const cv=$('sky'),x=cv.getContext('2d');let parts=[],until=0,running=false,done=false;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+function boom(){const px=Math.random()*cv.width,py=60+Math.random()*cv.height*.5,c=['#ff2d55','#ff8fa3','#ffd27a','#fff'][Math.random()*4|0];
+ for(let i=0;i<60;i++){const a=Math.random()*6.28,v=1+Math.random()*4;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:80,c})}}
+function frame(){x.clearRect(0,0,cv.width,cv.height);if(Date.now()<until&&Math.random()<.04)boom();
+ parts=parts.filter(p=>p.l-->0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;x.globalAlpha=p.l/80;x.fillStyle=p.c;x.fillRect(p.x,p.y,3,3)}
+ if(parts.length||Date.now()<until)requestAnimationFrame(frame);else running=false}
+function celebrate(){$('finale').classList.add('show');until=Date.now()+15000;boom();if(!running){running=true;frame()}$('finale').scrollIntoView()}
+$('peek').onclick=celebrate;
+
+const midnight=new Date(2027,0,1).getTime();
+function tick(){let t=Math.max(0,Math.floor((midnight-Date.now())/1000));
+ $('d').textContent=t/86400|0;$('h').textContent=t/3600%24|0;$('m').textContent=t/60%60|0;$('s').textContent=t%60;
+ if(!t&&!done&&!document.body.classList.contains('locked')){done=true;celebrate()}}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
