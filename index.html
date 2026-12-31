@@ -52,11 +52,36 @@ nav a{color:var(--cream);text-decoration:none;white-space:nowrap;padding:6px 12p
 #finale{display:none}#finale.show{display:block;animation:rise 1.5s}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.petal{display:none}}
+
+:root{--ink:#1c0208;--wine:#7a0a1f;--cream:#fff}
+h1,h2{color:#fff}
+#welcome{justify-content:safe center;overflow-y:auto;gap:14px}
+.hug{width:min(300px,80vw);flex:none;margin:auto;display:block;overflow:visible}
+.hug text{font:700 30px 'Dancing Script',cursive;fill:#fff}
+.hug .b{animation:swayL 2.4s ease-in-out infinite;transform-origin:110px 270px}
+.hug .g{animation:swayR 2.4s ease-in-out infinite;transform-origin:210px 270px}
+@keyframes swayL{50%{transform:rotate(4deg)}}@keyframes swayR{50%{transform:rotate(-4deg)}}
+.hug .hh{animation:up 2.8s ease-out infinite;opacity:0}
+@keyframes up{20%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.petal{background:none;width:auto;height:auto;border-radius:0;font-style:normal}
+.row{font-size:1.6rem;letter-spacing:6px;animation:beat 2.4s infinite}
+h1{animation:shine 2s ease-in-out infinite alternate}
+@keyframes shine{to{text-shadow:0 0 34px #fff,0 0 60px #ff2d55}}
+.letter{background:#fff}
+
+nav{display:none}
+section{display:none;min-height:100vh;padding-bottom:130px}
+section.on{display:block;animation:rise .8s}
+.pager{display:flex;justify-content:center;gap:12px;margin-top:36px}
+.petal{width:28px;height:28px}.petal svg,.rose{width:100%;height:100%}
+.row{display:flex;justify-content:center;letter-spacing:0}.row svg{width:52px;height:52px}
+.hug .cp{animation:sway 3s ease-in-out infinite;transform-origin:160px 290px}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
 </style>
 </head>
 <body class="locked">
 <div id="welcome">
-  <div class="heart">❤️</div>
+  <div class="row">🌹🤍🌹🤍🌹</div><div class="toys"></div>
   <h1>Hey Rifa… ❤️</h1>
   <p>I made something special for you.<br>This little world is just for you.</p>
   <button id="open">Open Your Surprise ❤️</button>
@@ -66,17 +91,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 <canvas id="sky"></canvas>
 
 <section id="letter">
-  <h2>A letter for you</h2>
+  <div class="row">🌸🌹🤍🌹🌸</div><h2>A letter for you</h2>
   <div class="env" id="env" tabindex="0" role="button" aria-label="Open the letter"><div class="flap"></div><div class="seal">❤️</div></div>
   <p>Tap the envelope</p>
   <div class="letter" id="paper">
-    <p>My dearest Alhan Rifa,</p>
-    <p>As this year says goodbye, I wanted to stop for a moment and tell you what I don't say often enough. You are special to me, not for one big reason, but for a thousand small ones: the way you are when you're happy, the way you care, the way an ordinary day feels lighter because you are in it.</p>
-    <p>Your happiness matters to me. When you smile, something in me settles. When you are hurting, I want to know, and I want to sit beside you through it, even when I have no clever words.</p>
-    <p>I am so grateful to have you in my life. Thank you for your patience, for your kindness, and for letting me know the real you.</p>
-    <p>I hope our future is full of honest talks, silly laughter, dreams we cheer each other towards, and a calm kind of love that grows stronger with time.</p>
-    <p>So here is my promise. I will respect you, your choices and your space. I will try to understand before I answer. I will support you on your brave days and your tired ones. I won't be perfect, but I will keep trying, sincerely.</p>
-    <p>Happy New Year, Rifa.<br>With all my love ❤️</p>
+    <p>My Alhan 🌹</p>
+    <p>You are my favourite part of every day. Your smile is my happiness.</p>
+    <p>This new year, I promise to respect you, understand you and stand by you.</p>
+    <p>Happy New Year, my Rifa.<br>Yours, Izzu ❤️</p>
   </div>
 </section>
 
@@ -106,6 +128,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   <div id="count"><div class="glass"><b id="d">0</b>days</div><div class="glass"><b id="h">0</b>hours</div><div class="glass"><b id="m">0</b>mins</div><div class="glass"><b id="s">0</b>secs</div></div>
   <button id="peek">Celebrate with me now 🎆</button>
   <div id="finale">
+    <br><div class="toys"></div>
     <br><h1>Happy New Year 2027, My Rifa! ❤️</h1><br>
     <p>Whatever this year brings, I hope we continue creating beautiful memories together.</p><br>
     <h2>With all my love ❤️</h2>
@@ -116,7 +139,26 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-for(let i=0;i<14;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(p)}
+
+function bear(cls,x,fur,name,girl){
+ const c=(cx,cy,r,f)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"/>`;
+ return `<g class="${cls}"><text x="${x}" y="40" text-anchor="middle">${name}</text>`
+ +c(x-42,85,20,fur)+c(x+42,85,20,fur)+c(x-42,85,9,'#ffc2cc')+c(x+42,85,9,'#ffc2cc')
+ +`<ellipse cx="${x}" cy="215" rx="52" ry="62" fill="${fur}"/>`
+ +(girl?`<path d="M${x-30} 180h60l30 80h-120z" fill="#d3143c"/>`:`<path d="M${x-34} 172h68l12 62h-92z" fill="#fff"/><path d="M${x} 180l-18-9v20zM${x} 180l18-9v20z" fill="#a50f2d"/>`)
+ +c(x-28,272,20,fur)+c(x+28,272,20,fur)+c(x,125,52,fur)
+ +`<ellipse cx="${x}" cy="143" rx="24" ry="18" fill="#ffe9d6"/>`
+ +`<path d="M${x-27} 118q9-10 18 0M${x+9} 118q9-10 18 0M${x-9} 146q9 9 18 0" stroke="#2a0a0a" stroke-width="4" fill="none" stroke-linecap="round"/>`
+ +c(x,136,6,'#2a0a0a')+c(x-32,138,8,'#ff7d93')+c(x+32,138,8,'#ff7d93')
+ +(girl?`<text x="${x+30}" y="92" text-anchor="middle">🌸</text>`:'')+'</g>';
+}
+const arm=(d,f)=>`<path d="${d}" stroke="${f}" stroke-width="25" fill="none" stroke-linecap="round"/>`;
+const hug=`<svg class="hug" viewBox="0 0 320 300" role="img" aria-label="Izzu and Alhan teddy bears hugging">`
+ +bear('b',105,'#b97a4b','Izzu')+bear('g',215,'#f3d9c4','Alhan',true)
+ +arm('M130 192Q200 235 248 200','#b97a4b')+arm('M192 185Q140 215 72 196','#f3d9c4')
+ +[[160,80,0],[140,100,.9],[180,100,1.8]].map(h=>`<text class="hh" x="${h[0]}" y="${h[1]}" text-anchor="middle" style="animation-delay:${h[2]}s">❤️</text>`).join('')+'</svg>';
+document.querySelectorAll('.toys').forEach(e=>e.innerHTML=hug);
+for(let i=0;i<30;i++){const p=document.createElement('i');p.className='petal';p.textContent=['🌹','🌸','🤍','🌺','❤️'][i%5];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(p)}
 
 /* Music: uses music.mp3 if you add one, otherwise a soft original melody */
 let ac,timer,n=0,playing=false;const song=new Audio('music.mp3');song.loop=true;let noFile=false;song.onerror=()=>noFile=true;
@@ -150,6 +192,36 @@ $('env').onclick=openLetter;$('env').onkeydown=e=>{if(e.key==='Enter'||e.key==='
  const b=document.createElement('button');b.className='card';const front=`<b>${i+1}</b>Tap to reveal ❤️`;b.innerHTML=front;
  b.onclick=()=>b.innerHTML=b.classList.toggle('on')?t:front;$('grid').append(b)});
 
+
+/* layered rose drawing */
+function rose(a,b){let o='<svg class="rose" viewBox="-50 -50 100 100"><path d="M-8 24Q-45 48-46 18Q-28 8-8 24M8 24Q45 48 46 18Q28 8 8 24" fill="#2f6b3a"/>';
+ [[34,7,24],[25,6,18],[16,5,13],[9,3,9]].forEach((l,k)=>{for(let j=0;j<l[1];j++)o+=`<path d="M0 0C${-l[2]} ${-l[0]/3} ${-l[2]} ${-l[0]*1.2} 0 ${-l[0]}C${l[2]} ${-l[0]*1.2} ${l[2]} ${-l[0]/3} 0 0" transform="rotate(${j*360/l[1]+k*29})" fill="${k%2?b:a}" stroke="#3a0008" stroke-opacity=".45"/>`});
+ return o+`<path d="M-4 1C-3-7 7-5 4 2S-6 5-2-2" fill="none" stroke="${b}" stroke-width="2"/></svg>`}
+const red=rose('#b00d2a','#e3294a'),white=rose('#f4e4e6','#fff');
+document.querySelectorAll('.row').forEach(e=>e.innerHTML=red+white+red+white+red);
+document.querySelectorAll('.petal').forEach((e,i)=>e.innerHTML=i%3?red:white);
+
+/* grown-up cartoon couple, fully dressed */
+const P=(d,f)=>`<path d="${d}" fill="${f}"/>`,A=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const face=(x,y)=>A(`M${x-13} ${y}q5 5 10 0M${x+3} ${y}q5 5 10 0M${x-6} ${y+14}q6 6 12 0`,'#2a0a0a',3)+C(x-17,y+9,5,'#e8736f')+C(x+17,y+9,5,'#e8736f');
+const couple=`<svg class="hug" viewBox="0 0 320 300" role="img" aria-label="Illustrated couple Izzu and Alhan hugging"><g class="cp">
+<text x="85" y="28" text-anchor="middle">Izzu</text><text x="240" y="40" text-anchor="middle">Alhan</text>`
++A('M110 215L105 290M140 215L148 290','#1f2440',24)+P('M93 122Q125 105 158 122L152 222H100z','#fff')
++P('M172 80Q232 68 232 160L220 185L180 170z','#2b1210')
++P('M178 138Q200 122 222 138L215 195L248 292H154L185 195z','#b80f30')
++A('M120 108V95','#c98d68',17)+C(127,76,29,'#d9a077')+P('M97 76Q93 40 128 40Q166 40 156 80Q146 58 130 58Q115 68 97 76','#1c0d0a')+face(129,76)
++A('M200 132V115','#e8b48e',14)+C(197,95,27,'#efbd97')+P('M170 95Q166 62 198 63Q232 65 225 105Q212 82 200 78Q190 90 170 95','#2b1210')+face(195,95)+C(218,72,9,'#fff')+C(218,72,4,'#d3143c')
++A('M145 135Q200 185 228 160','#fff',19)+C(229,159,9,'#d9a077')+A('M190 145Q150 185 105 150','#b80f30',16)+C(105,150,8,'#efbd97')
++[[165,55,0],[150,70,1],[180,45,2]].map(h=>`<text class="hh" x="${h[0]}" y="${h[1]}" text-anchor="middle" style="animation-delay:${h[2]}s">❤️</text>`).join('')+'</g></svg>';
+document.querySelectorAll('.toys').forEach(e=>e.innerHTML=couple);
+
+/* one page at a time */
+const pages=[...document.querySelectorAll('section')];
+function go(i){pages.forEach((p,k)=>p.classList.toggle('on',k===i));scrollTo(0,0)}
+pages.forEach((p,i)=>{const d=document.createElement('div');d.className='pager';
+ [[i>0,'Back',i-1],[i<pages.length-1,'Next ❤️',i+1],[i===pages.length-1,'Read again',0]].forEach(([ok,t,to])=>{if(!ok)return;const b=document.createElement('button');b.textContent=t;b.onclick=()=>go(to);d.append(b)});p.append(d)});
+go(0);
 const cv=$('sky'),x=cv.getContext('2d');let parts=[],until=0,running=false,done=false;
 const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
 function boom(){const px=Math.random()*cv.width,py=60+Math.random()*cv.height*.5,c=['#ff2d55','#ff8fa3','#ffd27a','#fff'][Math.random()*4|0];
@@ -157,7 +229,7 @@ function boom(){const px=Math.random()*cv.width,py=60+Math.random()*cv.height*.5
 function frame(){x.clearRect(0,0,cv.width,cv.height);if(Date.now()<until&&Math.random()<.04)boom();
  parts=parts.filter(p=>p.l-->0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;x.globalAlpha=p.l/80;x.fillStyle=p.c;x.fillRect(p.x,p.y,3,3)}
  if(parts.length||Date.now()<until)requestAnimationFrame(frame);else running=false}
-function celebrate(){$('finale').classList.add('show');until=Date.now()+15000;boom();if(!running){running=true;frame()}$('finale').scrollIntoView()}
+function celebrate(){go(pages.length-1);$('finale').classList.add('show');until=Date.now()+15000;boom();if(!running){running=true;frame()}$('finale').scrollIntoView()}
 $('peek').onclick=celebrate;
 
 const midnight=new Date(2027,0,1).getTime();
